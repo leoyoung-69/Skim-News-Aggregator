@@ -244,15 +244,15 @@ Successfully installed beautifulsoup4-4.12.2 google-generativeai-0.8.3
    # ============================================================================
    # CONFIGURATION - Choose your AI provider(s)
    # ============================================================================
-   
+
    GMAIL_USER = "your-email@gmail.com"
    GMAIL_APP_PASSWORD = "your-app-password"
-   
+
    # AI Provider Keys (only fill in the one(s) you want to use)
    OPENAI_API_KEY = ""  # Optional: sk-...
    ANTHROPIC_API_KEY = ""  # Optional: sk-ant-...
    GOOGLE_API_KEY = ""  # Optional: Get from Google AI Studio
-   
+
    # Choose your preferred AI provider: "openai", "claude", or "gemini"
    AI_PROVIDER = "claude"  # Change this to switch providers
    ```
@@ -261,9 +261,9 @@ Successfully installed beautifulsoup4-4.12.2 google-generativeai-0.8.3
    ```python
    GMAIL_USER = "myemail@gmail.com"  # Your actual email
    GMAIL_APP_PASSWORD = "abcd efgh ijkl mnop"  # The 16-char password from Step 6
-   
+
    GOOGLE_API_KEY = "AIzaSyC..."  # Your API key from Step 7
-   
+
    AI_PROVIDER = "gemini"  # We're using Gemini (free!)
    ```
 
@@ -346,27 +346,27 @@ Just sign up with your Gmail address and wait for emails to arrive (or check if 
 
 ### "python is not recognized"
 - **Problem:** Python not in PATH
-- **Solution:** 
+- **Solution:**
   - Reinstall Python and CHECK "Add Python to PATH"
   - Or use full path: `C:\Python312\python.exe` (Windows)
 
 ### "No module named 'beautifulsoup4'"
 - **Problem:** Dependencies not installed
-- **Solution:** 
+- **Solution:**
   ```bash
   pip install beautifulsoup4 google-generativeai
   ```
 
 ### "Authentication failed" (Gmail)
 - **Problem:** Wrong password or not using App Password
-- **Solution:** 
+- **Solution:**
   - Make sure you're using the 16-character App Password
   - NOT your regular Gmail password
   - Re-generate App Password if needed
 
 ### "Invalid API key" (Gemini)
 - **Problem:** Wrong API key format
-- **Solution:** 
+- **Solution:**
   - Key should start with "AIza"
   - Copy the full key from Google AI Studio
   - No extra spaces
@@ -425,19 +425,19 @@ Create a simple test file to make sure Python works:
 2. **Add this code:**
    ```python
    print("Python is working!")
-   
+
    try:
        import bs4
        print("✓ BeautifulSoup installed")
    except:
        print("✗ BeautifulSoup not installed")
-   
+
    try:
        import google.generativeai
        print("✓ Google AI installed")
    except:
        print("✗ Google AI not installed")
-   
+
    print("\nAll set! Ready to run the newsletter aggregator!")
    ```
 
@@ -451,7 +451,7 @@ Create a simple test file to make sure Python works:
    Python is working!
    ✓ BeautifulSoup installed
    ✓ Google AI installed
-   
+
    All set! Ready to run the newsletter aggregator!
    ```
 

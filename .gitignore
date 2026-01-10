@@ -29,6 +29,7 @@ ENV/
 # IDE
 .vscode/
 .idea/
+.vs/
 *.swp
 *.swo
 *~
@@ -38,6 +39,9 @@ ENV/
 .env.local
 *.key
 *.pem
+credentials.json
+token.json
+.claude/settings.local.json
 
 # Database
 *.db

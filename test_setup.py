@@ -27,7 +27,7 @@ print("2. Checking required packages...")
 
 packages = {
     'beautifulsoup4': 'bs4',
-    'google-generativeai': 'google.generativeai',
+    'google-genai': 'google.genai',
     'anthropic': 'anthropic',
     'openai': 'openai'
 }
@@ -48,14 +48,14 @@ print()
 
 # Check for at least one AI library
 print("3. Checking AI provider libraries...")
-ai_libs = ['google.generativeai', 'anthropic', 'openai']
+ai_libs = ['google.genai', 'anthropic', 'openai']
 has_ai = any(lib in [packages[p] for p in installed] for lib in ai_libs)
 
 if has_ai:
     print("   ✓ At least one AI provider is installed")
 else:
     print("   ✗ No AI provider installed")
-    print("   You need at least one of: google-generativeai, anthropic, or openai")
+    print("   You need at least one of: google-genai, anthropic, or openai")
 
 print()
 
@@ -82,16 +82,24 @@ else:
         print("   pip install beautifulsoup4")
         print()
     
-    ai_missing = [p for p in missing if p in ['google-generativeai', 'anthropic', 'openai']]
+    ai_missing = [p for p in missing if p in ['google-genai', 'anthropic', 'openai']]
     if ai_missing and not has_ai:
         print("   AI PROVIDER (choose at least one):")
-        print("   pip install google-generativeai    # Gemini (FREE!)")
+        print("   pip install google-genai           # Gemini (FREE!)")
+        
+        # Check if they have the old library
+        try:
+            import google.generativeai
+            print("     (Note: You have 'google-generativeai' installed, but this script needs 'google-genai')")
+        except ImportError:
+            pass
+            
         print("   pip install anthropic               # Claude")
         print("   pip install openai                  # ChatGPT")
         print()
     
     print("   Or install everything:")
-    print("   pip install beautifulsoup4 google-generativeai anthropic openai")
+    print("   pip install beautifulsoup4 google-genai anthropic openai")
 
 print()
 print("="*60)
